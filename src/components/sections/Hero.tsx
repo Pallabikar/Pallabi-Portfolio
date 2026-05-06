@@ -145,23 +145,23 @@ export default function Hero() {
       <AmbientBackground />
 
       {/* Content */}
-      <motion.div style={{ y, opacity }} className="relative z-10 text-center px-6">
+      <motion.div style={{ y, opacity }} className="relative z-10 text-center px-6 w-full max-w-5xl mx-auto">
         
         <h1
-          className="font-black uppercase leading-[0.85] tracking-tight"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 10rem)' }}
+          className="font-black uppercase leading-[0.85] tracking-tight flex flex-col items-center"
+          style={{ fontSize: 'clamp(2.5rem, 12vw, 10rem)' }}
         >
           {/* 🌍 Greetings */}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden mb-4 md:mb-0">
             <GreetingRotator />
           </div>
 
           {/* 💻 Outline Text */}
           <div
-            className="mt-2 text-transparent"
+            className="mt-2 text-transparent break-words w-full"
             style={{ WebkitTextStroke: '1px rgba(255,255,255,0.4)' }}
           >
-            BUILDING SMART SYSTEMS
+            BUILDING <br className="md:hidden" /> SMART SYSTEMS
           </div>
         </h1>
 
@@ -169,10 +169,10 @@ export default function Hero() {
         <TaglineRotator />
 
         {/* CTA */}
-        <div className="mt-10">
+        <div className="mt-12">
           <Link
             href="#projects"
-            className="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition"
+            className="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-all border border-white/10 px-8 py-4 rounded-full hover:bg-white/5"
           >
             Explore Work →
           </Link>

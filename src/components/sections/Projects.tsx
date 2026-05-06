@@ -90,8 +90,18 @@ const projects = [
 
 export default function Projects() {
   const targetRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: targetRef,
+    offset: ["start start", "end end"]
   });
 
   const x = useTransform(scrollYProgress, [0, 1], ['0%', `-${(projects.length - 1) * 100}%`]);
@@ -104,28 +114,31 @@ export default function Projects() {
   );
 
   return (
-    <section ref={targetRef} id="projects" className="relative h-[700vh] antialiased">
+    <section ref={targetRef} id="projects" className="relative h-[700vh] md:h-[700vh] antialiased">
       <motion.div 
-        style={{ backgroundColor }}
-        className="sticky top-0 flex h-screen items-center overflow-hidden transition-colors duration-700"
+        style={{ backgroundColor: isMobile ? 'transparent' : backgroundColor }}
+        className="md:sticky top-0 flex h-auto md:h-screen items-start md:items-center overflow-visible md:overflow-hidden transition-colors duration-700 bg-[#1a1a1a]"
       >
         <motion.div 
-          style={{ x }} 
-          className="flex gap-0 w-full"
+          style={{ x: isMobile ? 0 : x }} 
+          className="flex flex-col md:flex-row gap-0 w-full"
         >
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <div 
               key={project.title} 
-              className="group relative h-screen w-screen flex-shrink-0 flex items-center justify-center p-10 md:p-20"
-              style={{ color: project.textColor }}
+              className="group relative min-h-screen md:h-screen w-full md:w-screen flex-shrink-0 flex items-center justify-center p-6 md:p-20"
+              style={{ 
+                color: project.textColor,
+                backgroundColor: isMobile ? project.color : 'transparent' 
+              }}
             >
-              <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+              <div className="container mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
                 {/* Content */}
-                <div className="order-2 lg:order-1">
+                <div className="order-2 lg:order-1 text-center lg:text-left">
                   <motion.span 
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    className="block font-sans text-xs uppercase tracking-[0.4em] opacity-40 mb-4"
+                    className="block font-sans text-[10px] md:text-xs uppercase tracking-[0.4em] opacity-40 mb-4"
                   >
                     {project.category}
                   </motion.span>
@@ -133,7 +146,7 @@ export default function Projects() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="text-6xl md:text-8xl font-heading mb-8 tracking-tighter"
+                    className="text-4xl sm:text-5xl md:text-8xl font-heading mb-6 md:mb-8 tracking-tighter"
                   >
                     {project.title}
                   </motion.h3>
@@ -141,7 +154,7 @@ export default function Projects() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="font-serif italic text-xl md:text-2xl opacity-60 mb-12 max-w-lg"
+                    className="font-serif italic text-lg md:text-2xl opacity-60 mb-8 md:mb-12 max-w-lg mx-auto lg:mx-0"
                   >
                     {project.description}
                   </motion.p>
@@ -150,13 +163,13 @@ export default function Projects() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
-                    className="flex gap-8"
+                    className="flex flex-col sm:flex-row gap-6 md:gap-8 justify-center lg:justify-start"
                   >
                     <a 
                       href={project.live} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold border-b border-current pb-1 hover:opacity-50 transition-opacity"
+                      className="flex items-center justify-center lg:justify-start gap-2 text-[10px] md:text-xs uppercase tracking-widest font-bold border-b border-current pb-1 hover:opacity-50 transition-opacity"
                     >
                       Visit Project <ExternalLink size={14} />
                     </a>
@@ -164,7 +177,7 @@ export default function Projects() {
                       href={project.github} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold border-b border-current pb-1 hover:opacity-50 transition-opacity"
+                      className="flex items-center justify-center lg:justify-start gap-2 text-[10px] md:text-xs uppercase tracking-widest font-bold border-b border-current pb-1 hover:opacity-50 transition-opacity"
                     >
                       Source Code <Github size={14} />
                     </a>
@@ -182,14 +195,15 @@ export default function Projects() {
                     src={project.image}
                     alt={project.title}
                     fill
+                    priority={index === 0}
                     className="object-cover group-hover:scale-105 transition-transform duration-1000"
                   />
                 </motion.div>
               </div>
 
               {/* Number Indicator */}
-              <div className="absolute top-10 right-10 font-heading text-4xl opacity-10">
-                0{projects.indexOf(project) + 1}
+              <div className="absolute top-6 right-6 md:top-10 md:right-10 font-heading text-2xl md:text-4xl opacity-10">
+                0{index + 1}
               </div>
             </div>
           ))}

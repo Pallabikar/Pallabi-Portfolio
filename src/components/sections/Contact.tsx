@@ -36,15 +36,15 @@ export default function Contact() {
               Collaboration
             </span>
 
-            <h2 className="text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter mix-blend-difference">
+            <h2 className="text-6xl sm:text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter mix-blend-difference">
               LET&apos;S <br />
-              <span className="font-serif italic text-6xl md:text-8xl lowercase">
+              <span className="font-serif italic text-5xl sm:text-6xl md:text-8xl lowercase">
                 integrate
               </span>
             </h2>
           </motion.div>
 
-          <div className="flex flex-col justify-end space-y-20">
+          <div className="flex flex-col justify-end space-y-12 md:space-y-20">
             
             {/* Email */}
             <div className="space-y-4">
@@ -54,7 +54,7 @@ export default function Contact() {
 
               <a 
                 href="mailto:contact@pallabi.me" 
-                className="block text-4xl md:text-6xl font-heading tracking-tight hover:text-accent-pink transition-colors border-b border-white/10 pb-4 relative group"
+                className="block text-2xl sm:text-4xl md:text-6xl font-heading tracking-tight hover:text-accent-pink transition-colors border-b border-white/10 pb-4 relative group break-words"
               >
                 contact@pallabi.me
 

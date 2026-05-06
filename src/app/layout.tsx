@@ -1,38 +1,45 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import type { Metadata } from 'next';
 import './globals.css';
-import Navbar from '@/components/layout/Navbar';
-import PortalTransition from '@/components/ui/PortalTransition';
-import CustomCursor from '@/components/ui/CustomCursor';
-import Preloader from '@/components/ui/Preloader';
+import ClientLayout from '@/components/layout/ClientLayout';
 
-export default function Layout({
+export const metadata: Metadata = {
+  title: 'Pallabi Kar | Full-stack Engineer & AI Specialist',
+  description: 'Portfolio of Pallabi Kar, a Full-stack Engineer and AI Specialist focused on building intelligent, scalable systems and immersive digital experiences.',
+  keywords: ['Full-stack Developer', 'AI Engineering', 'Next.js', 'React', 'Machine Learning', 'Portfolio'],
+  authors: [{ name: 'Pallabi Kar' }],
+  openGraph: {
+    title: 'Pallabi Kar | Full-stack Engineer & AI Specialist',
+    description: 'Building smart systems and sophisticated digital experiences.',
+    url: 'https://pallabikar.com',
+    siteName: 'Pallabi Kar Portfolio',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Pallabi Kar | Portfolio',
+    description: 'Full-stack Engineer & AI Specialist',
+    images: ['/og-image.png'],
+  },
+};
+
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [triggerPortal, setTriggerPortal] = useState(false);
-
-  useEffect(() => {
-    const handleTrigger = () => {
-      setTriggerPortal(true);
-      // Reset trigger after animation starts
-      setTimeout(() => setTriggerPortal(false), 100);
-    };
-    window.addEventListener('trigger-portal', handleTrigger);
-    return () => window.removeEventListener('trigger-portal', handleTrigger);
-  }, []);
-
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased bg-background text-foreground relative">
-        <Preloader />
-        <CustomCursor />
-        <div className="grainy-overlay" />
-        <PortalTransition isTriggered={triggerPortal} />
-        <Navbar />
-        <main className="relative z-10">{children}</main>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

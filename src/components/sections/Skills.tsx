@@ -46,13 +46,13 @@ export default function Skills() {
 
           <motion.h2
             layout
-            className="text-7xl md:text-9xl tracking-tighter leading-[0.8] font-black"
+            className="text-5xl sm:text-7xl md:text-9xl tracking-tighter leading-[0.8] font-black"
           >
             <motion.span layout> SOLUTIONS FOR </motion.span>
             <br />
             <motion.span
               layout
-              className="italic text-6xl md:text-8xl lowercase font-light"
+              className="italic text-4xl sm:text-6xl md:text-8xl lowercase font-light"
             >
               the digital age
             </motion.span>

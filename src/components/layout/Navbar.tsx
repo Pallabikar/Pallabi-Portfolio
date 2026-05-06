@@ -44,6 +44,7 @@ export default function Navbar() {
           href="#home" 
           onClick={(e) => handleNavClick(e, '#home')}
           className="text-2xl font-heading tracking-tighter mix-blend-difference text-white"
+          aria-label="Pallabi Kar Portfolio Home"
         >
           PALLABI.
         </Link>
@@ -67,6 +68,8 @@ export default function Navbar() {
         <button 
           className="md:hidden p-2 text-white"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={20} /> : <div className="flex flex-col gap-1"><div className="w-6 h-px bg-white" /><div className="w-4 h-px bg-white self-end" /></div>}
         </button>

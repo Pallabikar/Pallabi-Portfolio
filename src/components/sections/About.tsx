@@ -33,9 +33,9 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
           >
-            <h2 className="relative text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter group">
+            <h2 className="relative text-6xl sm:text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter group">
               BEYOND <br />
-              <span className="font-serif italic text-6xl md:text-8xl lowercase">
+              <span className="font-serif italic text-5xl sm:text-6xl md:text-8xl lowercase">
                 the code
               </span>
 

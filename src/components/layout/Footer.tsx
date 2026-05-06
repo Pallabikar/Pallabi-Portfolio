@@ -44,7 +44,7 @@ export default function Footer() {
           {[1, 2, 3, 4].map((i) => (
             <span 
               key={i} 
-              className="text-[10rem] md:text-[15rem] font-heading leading-none px-10 opacity-10 group-hover:opacity-100 transition-opacity duration-1000 select-none"
+              className="text-[5rem] sm:text-[8rem] md:text-[15rem] font-heading leading-none px-10 opacity-10 group-hover:opacity-100 transition-opacity duration-1000 select-none"
             >
               LET&apos;S WORK TOGETHER —
             </span>
@@ -57,13 +57,13 @@ export default function Footer() {
 
           {/* Left */}
           <div>
-            <h4 className="font-serif italic text-4xl md:text-6xl mb-12 max-w-md">
+            <h4 className="font-serif italic text-2xl sm:text-4xl md:text-6xl mb-12 max-w-md">
               Have a project in mind? Let&apos;s talk.
             </h4>
 
             <a 
               href="mailto:contact@pallabi.me" 
-              className="relative text-2xl md:text-4xl font-heading tracking-tight border-b-2 border-accent-pink pb-2 hover:text-accent-pink transition-colors group"
+              className="relative text-xl sm:text-2xl md:text-4xl font-heading tracking-tight border-b-2 border-accent-pink pb-2 hover:text-accent-pink transition-colors group break-words"
             >
               kpallabi918@gmail.com
 
@@ -91,6 +91,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="relative hover:text-white transition-colors group"
+                  aria-label={`Follow on ${item.name}`}
                 >
                   {item.name}
 
