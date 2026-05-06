@@ -17,6 +17,16 @@ const projects = [
     live: 'https://omvikrealcon.com/',
   },
   {
+    title: 'Bake It Baby',
+    category: 'E-commerce / Aesthetic UX',
+    description: 'A minimalist, aesthetic bakery platform designed for small moments, featuring an immersive shopping experience and a curated lofi soundtrack.',
+    image: '/projects/bake-it-baby.png',
+    color: '#fce4ec', // Light Pink
+    textColor: '#1a1a1a',
+    github: 'https://github.com/Pallabikar/Bake-It-Baby.git',
+    live: 'https://bake-it-baby.vercel.app/',
+  },
+  {
     title: 'Archik Construction',
     category: 'Full-stack Development',
     description: 'A high-performance construction management platform built with Next.js, featuring a custom CMS and optimized search capabilities for architectural visibility.',
@@ -94,7 +104,7 @@ export default function Projects() {
   );
 
   return (
-    <section ref={targetRef} id="projects" className="relative h-[600vh] antialiased">
+    <section ref={targetRef} id="projects" className="relative h-[700vh] antialiased">
       <motion.div 
         style={{ backgroundColor }}
         className="sticky top-0 flex h-screen items-center overflow-hidden transition-colors duration-700"
