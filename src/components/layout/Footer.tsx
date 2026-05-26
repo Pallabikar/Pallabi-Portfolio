@@ -62,7 +62,7 @@ export default function Footer() {
             </h4>
 
             <a 
-              href="mailto:contact@pallabi.me" 
+              href="mailto:kpallabi918@gmail.com" 
               className="relative text-xl sm:text-2xl md:text-4xl font-heading tracking-tight border-b-2 border-accent-pink pb-2 hover:text-accent-pink transition-colors group break-words"
             >
               kpallabi918@gmail.com

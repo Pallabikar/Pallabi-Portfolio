@@ -17,6 +17,16 @@ const projects = [
     live: 'https://omvikrealcon.com/',
   },
   {
+    title: 'Botmate',
+    category: 'AI-Powered Digital Marketing',
+    description: 'An AI-driven digital marketing agency landing page showcasing tailored strategies, SEO optimization, performance marketing, and custom web experiences.',
+    image: '/projects/botmate.png',
+    color: '#0f172a', // Deep Slate
+    textColor: '#ffffff',
+    github: 'https://github.com/contactbotmate-ai/botmate-web.git',
+    live: 'https://botmate.co.in/',
+  },
+  {
     title: 'Bake It Baby',
     category: 'E-commerce / Aesthetic UX',
     description: 'A minimalist, aesthetic bakery platform designed for small moments, featuring an immersive shopping experience and a curated lofi soundtrack.',
@@ -114,7 +124,7 @@ export default function Projects() {
   );
 
   return (
-    <section ref={targetRef} id="projects" className="relative h-[700vh] md:h-[700vh] antialiased">
+    <section ref={targetRef} id="projects" className="relative h-[800vh] md:h-[800vh] antialiased">
       <motion.div 
         style={{ backgroundColor: isMobile ? 'transparent' : backgroundColor }}
         className="md:sticky top-0 flex h-auto md:h-screen items-start md:items-center overflow-visible md:overflow-hidden transition-colors duration-700 bg-[#1a1a1a]"

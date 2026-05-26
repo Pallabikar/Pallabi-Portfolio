@@ -53,10 +53,10 @@ export default function Contact() {
               </span>
 
               <a 
-                href="mailto:contact@pallabi.me" 
+                href="mailto:kpallabi918@gmail.com" 
                 className="block text-2xl sm:text-4xl md:text-6xl font-heading tracking-tight hover:text-accent-pink transition-colors border-b border-white/10 pb-4 relative group break-words"
               >
-                contact@pallabi.me
+                kpallabi918@gmail.com
 
                 {/* 🔥 Hover Glow Line */}
                 <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white group-hover:w-full transition-all duration-500"></span>
