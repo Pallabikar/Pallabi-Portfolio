@@ -7,6 +7,16 @@ import Image from 'next/image';
 
 const projects = [
   {
+    title: 'JA Homes',
+    category: 'Real Estate Platform',
+    description: 'A modern real estate platform designed to help users find their dream homes with ease, featuring comprehensive property listings and a sleek user interface.',
+    image: '/projects/jahomes.png',
+    color: '#0f172a', // Deep Slate
+    textColor: '#ffffff',
+    github: 'https://github.com/infojahomess-star/ja-homes.git',
+    live: 'https://jahomess.com/',
+  },
+  {
     title: 'Omvikrealcon',
     category: 'Luxury Real Estate',
     description: 'A premium real estate platform showcasing heritage and modern construction projects in Odisha, focusing on luxury, quality, and sustainable development.',
