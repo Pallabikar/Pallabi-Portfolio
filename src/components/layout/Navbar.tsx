@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import DownloadResumeButton from '@/components/ui/DownloadResumeButton';
 
 const navItems = [
   { name: 'Home', href: '#home', num: '①' },
@@ -50,7 +51,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex gap-12 items-center">
+        <div className="hidden md:flex gap-8 items-center">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -62,6 +63,7 @@ export default function Navbar() {
               {item.name}
             </Link>
           ))}
+          <DownloadResumeButton variant="navbar" />
         </div>
 
         {/* Mobile Toggle */}
@@ -95,6 +97,7 @@ export default function Navbar() {
                 {item.num} {item.name}
               </Link>
             ))}
+            <DownloadResumeButton variant="hero" className="mt-4" />
             <button 
               onClick={() => setMobileMenuOpen(false)}
               className="absolute top-10 right-10 text-white"

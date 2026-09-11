@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import Link from 'next/link';
 import { Geologica } from 'next/font/google';
+import DownloadResumeButton from '@/components/ui/DownloadResumeButton';
 
 /* ───────────────────────────────────────── */
 /* 🔤 FONT SETUP */
@@ -169,13 +170,14 @@ export default function Hero() {
         <TaglineRotator />
 
         {/* CTA */}
-        <div className="mt-12">
+        <div className="mt-12 flex flex-wrap gap-4 justify-center items-center">
           <Link
             href="#projects"
-            className="text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white transition-all border border-white/10 px-8 py-4 rounded-full hover:bg-white/5"
+            className="text-xs uppercase tracking-[0.3em] text-white/70 hover:text-white transition-all border border-white/20 px-8 py-4 rounded-full hover:bg-white/10 backdrop-blur-md"
           >
             Explore Work →
           </Link>
+          <DownloadResumeButton variant="hero" />
         </div>
       </motion.div>
     </section>

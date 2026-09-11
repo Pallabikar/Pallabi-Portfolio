@@ -1,0 +1,283 @@
+/* Floating Tech Icons Component - High-End Dark Glass Styling */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 3rem 1.5rem;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #13141f 0%, #08080c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.08);
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 480px;
+}
+
+/* Orbital SVG Track */
+.orbitSvg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trackLine {
+  transform-origin: center;
+  animation: rotateTrack 60s linear infinite;
+}
+
+.innerRing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+@keyframes rotateTrack {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Center Core Nucleus */
+.centerCore {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e1b4b 0%, #311b92 50%, #0f172a 100%);
+  border: 2px solid rgba(139, 92, 246, 0.6);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.coreInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.coreIcon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.coreText {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #c084fc;
+  margin-top: 2px;
+}
+
+/* Orbit container */
+.orbit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Positioner wrapper */
+.iconPositioner {
+  will-change: transform;
+}
+
+/* Icon wrapper */
+.iconWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Individual Icon */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 2px solid;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  font-size: 1.6rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.iconContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Tooltip on hover */
+.tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0.4rem 0.75rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  z-index: 30;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.iconWrapper:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltipName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.tooltipCategory {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Background grid */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Stats Section */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+  padding: 1rem 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  z-index: 20;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.statNumber {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+    border-radius: 20px;
+  }
+
+  .wrapper {
+    height: 380px;
+  }
+
+  .centerCore {
+    width: 60px;
+    height: 60px;
+  }
+
+  .coreIcon {
+    font-size: 1.1rem;
+  }
+
+  .coreText {
+    font-size: 0.55rem;
+  }
+
+  .stats {
+    gap: 1.5rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .statNumber {
+    font-size: 1.25rem;
+  }
+
+  .statLabel {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    height: 320px;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .trackLine,
+  .centerCore {
+    animation: none !important;
+  }
+}

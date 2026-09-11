@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 const contactLinks = [
   { name: 'Instagram', href: '#' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/pallabikar7890' },
-  { name: 'Behance', href: '#' },
   { name: 'Twitter / X', href: '#' },
   { name: 'GitHub', href: 'https://github.com/Pallabikar' },
   { name: 'Vercel', href: 'https://vercel.com/pallabis-projects' },
@@ -36,12 +35,21 @@ export default function Contact() {
               Collaboration
             </span>
 
-            <h2 className="text-6xl sm:text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter mix-blend-difference">
+            <h2 className="text-6xl sm:text-8xl md:text-[10rem] font-heading leading-[0.8] mb-8 tracking-tighter mix-blend-difference">
               LET&apos;S <br />
               <span className="font-serif italic text-5xl sm:text-6xl md:text-8xl lowercase">
                 integrate
               </span>
             </h2>
+
+            <div className="space-y-4 max-w-lg">
+              <p className="text-base sm:text-lg text-white/80 font-sans leading-relaxed">
+                Building something with automation, AI, or a full stack product? I&apos;d like to hear about it.
+              </p>
+              <p className="text-xs sm:text-sm text-purple-300/90 font-mono leading-relaxed border-l-2 border-purple-400/50 pl-4 py-1">
+                Currently open to full stack, Python automation, and early AI engineering roles or collaborations.
+              </p>
+            </div>
           </motion.div>
 
           <div className="flex flex-col justify-end space-y-12 md:space-y-20">

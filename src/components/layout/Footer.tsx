@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import FooterBackgroundCanvas from './FooterBackgroundCanvas';
 
 export default function Footer() {
 
@@ -24,6 +25,8 @@ export default function Footer() {
         mouseY.set(e.clientY);
       }}
     >
+      {/* 🔮 3D WebGL Halftone Spherical Helix Background */}
+      <FooterBackgroundCanvas />
 
       {/* 🌊 Liquid Blob */}
       <motion.div
@@ -80,7 +83,6 @@ export default function Footer() {
               {[
                 { name: 'Instagram', link: '#' },
                 { name: 'LinkedIn', link: 'https://www.linkedin.com/in/pallabikar7890' },
-                { name: 'Behance', link: '#' },
                 { name: 'Twitter / X', link: '#' },
                 { name: 'GitHub', link: 'https://github.com/Pallabikar' },
                 { name: 'Vercel', link: 'https://vercel.com/pallabis-projects' },

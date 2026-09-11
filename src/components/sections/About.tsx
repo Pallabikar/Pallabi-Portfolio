@@ -2,14 +2,18 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { GraduationCap, Code2, Cpu, Zap } from 'lucide-react';
+import DownloadResumeButton from '@/components/ui/DownloadResumeButton';
+import FallingTechIcons from '@/components/FallingTechIcons/FallingTechIcons';
+import HorizontalScrollText from '@/components/ui/HorizontalScrollText';
 
 export default function About() {
   return (
-    <section className="relative py-32 bg-[#e4ddd3] text-[#1a1a1a] border-t border-black/5 overflow-hidden">
+    <section id="about" className="relative py-20 bg-[#e4ddd3] text-[#1a1a1a] border-t border-black/5 overflow-hidden">
       
-      {/* 🎨 Animated Gradient Background */}
+      {/* 🎨 Animated Gradient Backdrop */}
       <motion.div
-        className="pointer-events-none absolute inset-0 opacity-30 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-25 blur-3xl"
         animate={{
           background: [
             'radial-gradient(circle at 20% 30%, #ff0080, transparent)',
@@ -18,72 +22,130 @@ export default function About() {
           ],
         }}
         transition={{
-          duration: 10,
+          duration: 12,
           repeat: Infinity,
           ease: 'linear',
         }}
       />
 
-      <div className="container mx-auto px-10 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-24 items-start">
+      {/* 📜 Horizontal Scroll Text Animation (No Background Box) */}
+      <div className="w-full">
+        <div className="px-10 container mx-auto pt-10">
+          <span className="text-xs uppercase tracking-[0.4em] opacity-50 block font-mono font-semibold">
+            ✦ About Me ✦
+          </span>
+        </div>
 
-          {/* Left Content */}
+        <HorizontalScrollText
+          headingText="PASSION & purpose"
+          subText="Integrated MCA Student & Full-Stack Developer integrating AI/ML intelligence into scalable, user-focused web applications."
+        />
+      </div>
+
+      <div className="container mx-auto px-10 relative z-10 -mt-20">
+        <div className="grid lg:grid-cols-2 gap-20 items-start">
+
+          {/* Left Column: Summary & Pills */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.9 }}
           >
-            <h2 className="relative text-6xl sm:text-8xl md:text-[10rem] font-heading leading-[0.8] mb-12 tracking-tighter group">
-              BEYOND <br />
-              <span className="font-serif italic text-5xl sm:text-6xl md:text-8xl lowercase">
-                the code
+            {/* Feature Pills */}
+            <div className="flex flex-wrap gap-3 mb-10">
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-black/5 border border-black/10 rounded-full text-xs font-semibold">
+                <GraduationCap size={15} className="text-emerald-700" /> Integrated MCA (AI/ML)
               </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-black/5 border border-black/10 rounded-full text-xs font-semibold">
+                <Code2 size={15} className="text-cyan-700" /> React.js & Python
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-black/5 border border-black/10 rounded-full text-xs font-semibold">
+                <Cpu size={15} className="text-purple-700" /> AI/ML Integration
+              </span>
+              <span className="inline-flex items-center gap-2 px-4 py-2 bg-black/5 border border-black/10 rounded-full text-xs font-semibold">
+                <Zap size={15} className="text-amber-700" /> Automation Engineer
+              </span>
+            </div>
 
-              {/* ✨ Gradient shimmer */}
-              <span className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 blur-xl transition duration-700"></span>
-            </h2>
-
-            <p className="font-serif italic text-2xl md:text-3xl opacity-60 max-w-lg mb-12">
-              Bridging the gap between robust full-stack architecture and sophisticated machine learning.
-            </p>
+            {/* Resume Button */}
+            <div>
+              <DownloadResumeButton variant="hero" />
+            </div>
           </motion.div>
 
-          {/* Right Content */}
+          {/* Right Column: Detailed Story & Pillars */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="space-y-12"
+            transition={{ duration: 0.9, delay: 0.2 }}
+            className="space-y-10"
           >
             
-            <div className="relative border-l-2 border-black/10 pl-10 group">
-              <h3 className="font-heading text-4xl mb-6">PHILOSOPHY</h3>
-
-              <p className="font-sans text-lg leading-relaxed opacity-70">
-                I believe that modern software should be as intelligent as it is reliable. My approach 
-                blends full-stack engineering discipline with the power of data-driven intelligence, 
-                creating systems that learn, adapt, and scale.
+            {/* Pillar 1 */}
+            <div className="relative border-l-2 border-black/15 pl-8 group">
+              <h3 className="font-black text-2xl sm:text-3xl tracking-tight mb-3 uppercase flex items-center gap-3">
+                <GraduationCap size={24} className="text-emerald-600" />
+                ACADEMIC & TECHNICAL FOUNDATION
+              </h3>
+              <p className="font-sans text-base sm:text-lg leading-relaxed opacity-75">
+                Currently pursuing an <strong>Integrated Master of Computer Applications (MCA)</strong> specializing in 
+                <strong> Artificial Intelligence and Machine Learning</strong>. I combine rigorous computer science fundamentals with 
+                modern web development to build responsive, robust applications powered by <strong>React.js</strong> and <strong>Python</strong>.
               </p>
-
-              {/* 🎨 Gradient accent line */}
-              <span className="absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-pink-500 via-purple-500 to-cyan-400 opacity-0 group-hover:opacity-100 transition duration-500"></span>
+              <span className="absolute left-0 top-0 h-full w-[2.5px] bg-gradient-to-b from-emerald-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition duration-500" />
             </div>
 
-            <div className="relative border-l-2 border-black/10 pl-10 group">
-              <h3 className="font-heading text-4xl mb-6">INTEGRATION</h3>
-
-              <p className="font-sans text-lg leading-relaxed opacity-70">
-                Machine learning isn't just a feature—it's the core. By integrating predictive models 
-                directly into the application architecture, I build solutions that provide 
-                unprecedented value and efficiency.
+            {/* Pillar 2 */}
+            <div className="relative border-l-2 border-black/15 pl-8 group">
+              <h3 className="font-black text-2xl sm:text-3xl tracking-tight mb-3 uppercase flex items-center gap-3">
+                <Cpu size={24} className="text-purple-600" />
+                INTEGRATING AI/ML INTO WEB SYSTEMS
+              </h3>
+              <p className="font-sans text-base sm:text-lg leading-relaxed opacity-75">
+                I focus on closing the gap between raw machine learning algorithms and intuitive user interfaces. 
+                By embedding predictive models and intelligent features directly into scalable full-stack web architectures, 
+                I create web solutions that are as smart as they are accessible.
               </p>
+              <span className="absolute left-0 top-0 h-full w-[2.5px] bg-gradient-to-b from-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition duration-500" />
+            </div>
 
-              {/* 🎨 Gradient accent line */}
-              <span className="absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-purple-500 via-cyan-400 to-pink-500 opacity-0 group-hover:opacity-100 transition duration-500"></span>
+            {/* Pillar 3 */}
+            <div className="relative border-l-2 border-black/15 pl-8 group">
+              <h3 className="font-black text-2xl sm:text-3xl tracking-tight mb-3 uppercase flex items-center gap-3">
+                <Zap size={24} className="text-amber-600" />
+                AUTOMATION & SCALABILITY PHILOSOPHY
+              </h3>
+              <p className="font-sans text-base sm:text-lg leading-relaxed opacity-75">
+                Automation is key to modern efficiency. Whether it's streamlining data pipelines, automating repetitive workflows, 
+                or crafting clean, modular code bases, my goal is to deliver software that scales effortlessly while maintaining a superior user experience.
+              </p>
+              <span className="absolute left-0 top-0 h-full w-[2.5px] bg-gradient-to-b from-amber-500 to-orange-500 opacity-0 group-hover:opacity-100 transition duration-500" />
             </div>
 
           </motion.div>
+
         </div>
+
+        {/* 🌟 FALLING TECH PHYSICS ICONS */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mt-28 text-center"
+        >
+          <span className="text-xs uppercase tracking-[0.35em] font-mono text-[#1a1a1a]/50 block mb-3 font-semibold">
+            ✦ Interactive Toolkit ✦
+          </span>
+          <h3 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#1a1a1a] uppercase mb-3">
+            Tech Stack In Motion
+          </h3>
+          <p className="text-sm sm:text-base text-[#1a1a1a]/60 max-w-xl mx-auto mb-10 font-serif italic">
+            Hover, grab, or toss any sphere to explore my full-stack architecture & AI toolkit.
+          </p>
+
+          <FallingTechIcons trigger="hover" gravity={0.7} />
+        </motion.div>
+
       </div>
     </section>
   );

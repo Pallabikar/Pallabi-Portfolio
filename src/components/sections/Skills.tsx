@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import FallingTechIcons from '@/components/FallingTechIcons/FallingTechIcons';
 
 /* ───────────────────────────────────────── */
 /* 🧠 DATA */
@@ -61,7 +62,7 @@ export default function Skills() {
 
         {/* 🔥 GRID */}
         <LayoutGroup>
-          <div className="grid md:grid-cols-3 gap-16">
+          <div className="grid md:grid-cols-3 gap-16 mb-24">
 
             {skillCategories.map((cat, i) => {
               const isActive = active === i;
@@ -140,6 +141,26 @@ export default function Skills() {
 
           </div>
         </LayoutGroup>
+
+        {/* 🌟 FALLING TECH PHYSICS ICONS */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mt-20 text-center"
+        >
+          <span className="text-xs uppercase tracking-[0.35em] font-mono text-[#1a1a1a]/50 block mb-3 font-semibold">
+            ✦ Interactive Playground ✦
+          </span>
+          <h3 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#1a1a1a] uppercase mb-3">
+            Tech Stack In Motion
+          </h3>
+          <p className="text-sm sm:text-base text-[#1a1a1a]/60 max-w-xl mx-auto mb-10 font-serif italic">
+            Hover, grab, or toss any sphere to explore my full-stack architecture & AI toolkit.
+          </p>
+
+          <FallingTechIcons trigger="hover" gravity={0.7} />
+        </motion.div>
 
       </div>
     </section>
