@@ -8,6 +8,18 @@ import DepthGalleryCanvas, { ProjectData } from './DepthGalleryCanvas';
 
 const projects: ProjectData[] = [
   {
+    title: 'Sports Festival India',
+    category: 'Full-stack Event Platform',
+    description: "Official digital portal for India's Biggest Sports Festival by All Odisha Gym Association. Features national championship registrations, athlete onboarding, event schedules, and dynamic ticketing.",
+    image: '/images/sportsfestival.png',
+    color: '#f97316',
+    bgColor: '#140c06',
+    blob1Color: '#7c2d12',
+    blob2Color: '#ea580c',
+    github: 'https://github.com/sportsfestivalindia-boop/event-website.git',
+    live: 'https://sportsfestivalindia.com/',
+  },
+  {
     title: 'Illusory Design',
     category: 'Frontend Engineering',
     description: 'An immersive digital experience pushing the boundaries of WebGL and motion design to showcase high-end creative studio aesthetics.',
@@ -164,7 +176,8 @@ export default function Projects() {
     <section
       ref={targetRef}
       id="projects"
-      className="relative h-[900vh] antialiased bg-[#050508] text-white"
+      style={{ height: `${projects.length * 100}vh` }}
+      className="relative antialiased bg-[#050508] text-white"
     >
       {/* Sticky WebGL Experience Container */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">

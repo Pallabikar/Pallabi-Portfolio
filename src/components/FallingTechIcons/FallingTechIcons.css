@@ -1,16 +1,18 @@
-/* Falling Physics Tech Icons - High Contrast Visibility */
+/* Falling Physics Tech Icons - Modern Dark Glass Visibility */
 
 .falling-physics-container {
   position: relative;
   width: 100%;
   min-height: 320px;
-  height: 360px;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px dashed rgba(0, 0, 0, 0.12);
+  height: 380px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
   overflow: hidden;
   cursor: grab;
   user-select: none;
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .falling-physics-container:active {
@@ -48,8 +50,8 @@
   height: 68px;
   border-radius: 50%;
   border: 2px solid;
-  background: #141414;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  background: #121218;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
   user-select: none;
   touch-action: none;
   will-change: transform, left, top;
@@ -77,13 +79,13 @@
 
 .falling-physics-hint {
   position: absolute;
-  bottom: 12px;
-  right: 16px;
+  bottom: 14px;
+  right: 18px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.6rem;
-  color: rgba(26, 26, 26, 0.45);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.45);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   pointer-events: none;
   z-index: 20;
   font-weight: 600;
