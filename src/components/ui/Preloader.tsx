@@ -1,232 +1,241 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import * as THREE from 'three';
+import { Volume2, VolumeX, SkipForward } from 'lucide-react';
 
-const vertexShader = `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = vec4(position, 1.0);
-  }
-`;
+const SESSION_KEY = 'pallabi_loader_seen';
 
-const fragmentShader = `
-  varying vec2 vUv;
-  uniform float uProgress;
-  uniform vec3 uColor;
-
-  float rand(vec2 n) { 
-    return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
-  }
-
-  float noise(vec2 p){
-    vec2 ip = floor(p);
-    vec2 u = fract(p);
-    u = u * u * (3.0 - 2.0 * u);
-    
-    float res = mix(
-      mix(rand(ip), rand(ip + vec2(1.0, 0.0)), u.x),
-      mix(rand(ip + vec2(0.0, 1.0)), rand(ip + vec2(1.0, 1.0)), u.x),
-      u.y
-    );
-    return res * res;
-  }
-
-  void main() {
-    float n = noise(vUv * 5.0);
-    float edge = 0.185;
-    float disolve = smoothstep(1.0 - uProgress - edge, 1.0 - uProgress + edge, n);
-    float alpha = 1.0 - disolve;
-    gl_FragColor = vec4(uColor, alpha);
-  }
-`;
+function getCaption(progress: number): string {
+  if (progress < 25) return 'Cooker pe code chadha hai';
+  if (progress < 55) return '1 seeti...';
+  if (progress < 88) return 'BOOM! Sab bahar aa gaye';
+  return 'Deploy ho gaya!';
+}
 
 export default function Preloader() {
-  const [progress, setProgress] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [shouldShow, setShouldShow] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPageReady, setIsPageReady] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const shaderMaterialRef = useRef<THREE.ShaderMaterial | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const completedRef = useRef(false);
 
-  // 1. Progress Counter
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setProgress((oldProgress) => {
-        if (oldProgress >= 100) {
-          clearInterval(timer);
-          setIsExiting(true);
-          setTimeout(() => setIsLoaded(true), 1200);
-          return 100;
-        }
-        const diff = Math.random() * 12 + 4;
-        return Math.min(oldProgress + diff, 100);
-      });
-    }, 90);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  // 2. WebGL Dissolve Shader Background
-  useEffect(() => {
-    if (!canvasRef.current) return;
-
-    const canvas = canvasRef.current;
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-    });
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      transparent: true,
-      uniforms: {
-        uColor: { value: new THREE.Color('#1a0d1e') },
-        uProgress: { value: 1.5 },
-      },
-    });
-    shaderMaterialRef.current = material;
-
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
-    scene.add(mesh);
-
-    const handleResize = () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    let frameId: number;
-    const renderLoop = () => {
-      frameId = requestAnimationFrame(renderLoop);
-      renderer.render(scene, camera);
-    };
-    renderLoop();
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', handleResize);
-      material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  // Update Shader Uniform based on progress
-  useEffect(() => {
-    if (shaderMaterialRef.current) {
-      // Map progress (0 to 100) to uProgress (1.5 down to -0.5)
-      const mappedProgress = 1.5 - (progress / 100) * 2.0;
-      shaderMaterialRef.current.uniforms.uProgress.value = mappedProgress;
+  // Finish and fade out
+  const finishLoader = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setProgress(100);
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // ignore storage errors
     }
-  }, [progress]);
+    setTimeout(() => {
+      setIsExiting(true);
+      setTimeout(() => {
+        setShouldShow(false);
+      }, 650);
+    }, 350);
+  }, []);
 
-  const titleText = "PALLABI KAR — CREATIVE TECHNOLOGIST & DEVELOPER";
+  // Check sessionStorage, reduced motion, and page readiness
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SESSION_KEY)) {
+        return;
+      }
+    } catch {
+      // ignore
+    }
+
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setIsReducedMotion(reduced);
+    setShouldShow(true);
+
+    if (document.readyState === 'complete') {
+      setIsPageReady(true);
+    } else {
+      const onLoad = () => setIsPageReady(true);
+      window.addEventListener('load', onLoad, { once: true });
+      return () => window.removeEventListener('load', onLoad);
+    }
+  }, []);
+
+  // Fallback timer for reduced motion or if video fails
+  useEffect(() => {
+    if (!shouldShow) return;
+    if (!isReducedMotion && !videoFailed) return;
+
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 99) {
+          clearInterval(interval);
+          return 99;
+        }
+        return Math.min(prev + 4, 99);
+      });
+    }, 60);
+
+    return () => clearInterval(interval);
+  }, [shouldShow, isReducedMotion, videoFailed]);
+
+  // When progress reaches 99 and page is ready, complete to 100 and fade out
+  useEffect(() => {
+    if (!shouldShow) return;
+    if (progress >= 99 && isPageReady) {
+      finishLoader();
+    }
+  }, [shouldShow, progress, isPageReady, finishLoader]);
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !video.duration || Number.isNaN(video.duration)) return;
+    const ratio = video.currentTime / video.duration;
+    const next = Math.min(Math.floor(ratio * 99), 99);
+    setProgress((prev) => (next > prev ? next : prev));
+  };
+
+  const handleVideoEnded = () => {
+    setProgress(99);
+    if (isPageReady) {
+      finishLoader();
+    }
+  };
+
+  const handleVideoError = () => {
+    setVideoFailed(true);
+    finishLoader();
+  };
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
+  if (!shouldShow) return null;
+
+  const caption = getCaption(progress);
 
   return (
     <AnimatePresence>
-      {!isLoaded && (
+      {!isExiting && (
         <motion.div
+          key="preloader-overlay"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[9999] bg-[#0c0612] text-white flex flex-col items-center justify-center overflow-hidden"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
+          className="fixed inset-0 z-[9999] bg-[#0b070e] text-white flex items-center justify-center overflow-hidden"
         >
-          {/* WebGL Dissolve Canvas */}
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 w-full h-full pointer-events-none z-0 block"
-          />
-
-          {/* Morphing SVG Wave Curtain Transition */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-10"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
+          {/* Decorative CSS border-image frame (no fill, thinner on mobile) */}
+          <div
+            className="relative w-full h-full flex items-center justify-center border-[18px] sm:border-[34px] md:border-[48px] border-transparent box-border"
+            style={{
+              borderImageSource: 'url(/border.png)',
+              borderImageSlice: 120,
+              borderImageRepeat: 'round',
+            }}
           >
-            <motion.path
-              fill="#1a0d1e"
-              initial={{ d: "M 0 0 V 100 Q 50 100 100 100 V 0 z" }}
-              animate={
-                isExiting
-                  ? { d: "M 0 0 V 0 Q 50 0 100 0 V 0 z" }
-                  : { d: "M 0 0 V 100 Q 50 100 100 100 V 0 z" }
-              }
-              transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-            />
-          </svg>
-
-          {/* Top Staggered Text */}
-          <div className="absolute top-16 w-full text-center px-6 z-20 overflow-hidden">
-            <div className="inline-flex flex-wrap justify-center gap-[0.2em] font-sans text-[10px] sm:text-xs uppercase tracking-[0.5em] opacity-60">
-              {titleText.split("").map((char, idx) => (
-                <motion.span
-                  key={idx}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: idx * 0.015, duration: 0.5 }}
-                  className="inline-block"
-                >
-                  {char === " " ? "\u00A0" : char}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-
-          {/* Center Main Content */}
-          <div className="relative z-20 w-full max-w-4xl px-10 flex flex-col items-center">
-            {/* Progress Counter & Line */}
-            <div className="w-full flex items-center justify-between gap-6">
-              <span className="font-mono text-2xl sm:text-4xl font-bold tracking-widest text-purple-400">
-                {String(Math.floor(progress)).padStart(3, '0')}
-                <span className="text-sm text-white/40">%</span>
-              </span>
-
-              <div className="flex-1 h-[2px] bg-white/10 relative overflow-hidden rounded-full">
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-purple-500 via-pink-500 to-amber-400 origin-left"
-                  style={{ scaleX: progress / 100 }}
-                  transition={{ ease: "easeOut", duration: 0.1 }}
+            {/* Media Container */}
+            <div className="relative w-full h-full bg-[#0b070e] overflow-hidden flex items-center justify-center">
+              {isReducedMotion || videoFailed ? (
+                <img
+                  src="/loader.jpg"
+                  alt="Loading portfolio"
+                  className="w-full h-full object-cover opacity-90"
                 />
+              ) : (
+                <video
+                  ref={videoRef}
+                  src="/loader.mp4"
+                  poster="/loader.jpg"
+                  autoPlay
+                  muted
+                  playsInline
+                  onTimeUpdate={handleTimeUpdate}
+                  onEnded={handleVideoEnded}
+                  onError={handleVideoError}
+                  className="w-full h-full object-cover"
+                />
+              )}
+
+              {/* Subtle gradient scrim for legibility */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/40" />
+
+              {/* Top Controls: Sound & Skip */}
+              <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex items-center gap-2.5">
+                {!isReducedMotion && !videoFailed && (
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/80 border border-white/20 backdrop-blur-md text-xs font-mono uppercase tracking-wider text-white transition cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX className="w-4 h-4 text-rose-400" />
+                        <span className="hidden sm:inline">Sound Off</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-4 h-4 text-emerald-400" />
+                        <span className="hidden sm:inline">Sound On</span>
+                      </>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={finishLoader}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md text-xs font-mono uppercase tracking-widest text-white transition cursor-pointer"
+                >
+                  <span>Skip</span>
+                  <SkipForward className="w-3.5 h-3.5" />
+                </button>
               </div>
 
-              <span className="font-mono text-xs uppercase tracking-widest text-white/40 hidden sm:inline">
-                LOAD
-              </span>
-            </div>
+              {/* Dynamic Caption */}
+              <div className="absolute top-5 left-5 sm:top-8 sm:left-8 z-20 max-w-md pointer-events-none">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={caption}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="px-4 py-2 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-xs sm:text-sm md:text-base font-mono font-semibold text-amber-300 tracking-wide shadow-lg"
+                  >
+                    {caption}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
 
-            {/* Motion Title Reveal */}
-            <div className="mt-12 text-center overflow-hidden">
-              <motion.h1
-                initial={{ y: 80, opacity: 0 }}
-                animate={{ y: 0, opacity: 0.15 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="font-heading text-6xl sm:text-8xl md:text-[11rem] tracking-tighter uppercase leading-none select-none pointer-events-none bg-gradient-to-b from-white to-purple-500/20 bg-clip-text text-transparent"
-              >
-                INITIALIZING
-              </motion.h1>
+              {/* Large 0 to 100 Counter: Right on Desktop, Bottom on Mobile */}
+              <div className="
+                absolute z-20 pointer-events-none select-none
+                bottom-5 left-1/2 -translate-x-1/2
+                md:bottom-auto md:left-auto md:translate-x-0 md:right-10 md:top-1/2 md:-translate-y-1/2
+                flex flex-col items-center md:items-end
+              ">
+                <div className="flex items-baseline gap-1 px-5 py-2.5 rounded-2xl bg-black/50 border border-white/10 backdrop-blur-md shadow-2xl">
+                  <span className="text-5xl sm:text-6xl md:text-8xl font-black font-mono tracking-tighter text-white tabular-nums">
+                    {String(progress).padStart(2, '0')}
+                  </span>
+                  <span className="text-lg sm:text-xl md:text-2xl font-mono font-bold text-purple-400">
+                    %
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Bottom Spinner & Status */}
-          <div className="absolute bottom-16 z-20 flex flex-col items-center gap-3">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
-              className="w-7 h-7 border-2 border-purple-500/30 border-t-purple-400 rounded-full"
-            />
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
-              BarbaJS Motion Preloader
-            </span>
           </div>
         </motion.div>
       )}
